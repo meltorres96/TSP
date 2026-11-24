@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zandali</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="https://png.pngtree.com/png-vector/20261016/ourmid/pngtree-vibrant-teal-and-orange-summer-flip-flop-sandal-png-image_20301429.webp"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Zandali</h1>
+
+      <p>
+        Productos disponibles:
+        <span id="contadorProductos"></span>
+      </p>
+
+      <div class="acciones">
+        <button
+          class="carrito-btn"
+          onclick="window.location.href = 'carrito.html'"
+        >
+          Carrito (<span id="cantidadArticulos"> 0 </span>)
+        </button>
+
+        <button class="cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+      </div>
+    </header>
+
+    <section class="busqueda">
+      <input
+        type="text"
+        id="buscador"
+        placeholder="Buscar producto..."
+        onkeyup="buscarProducto()"
+      />
+
+      <select id="categoria" onchange="filtrarCategoria()">
+        <option value="Todos">Todas las categorías</option>
+
+        <option value="Hombre">Hombre</option>
+
+        <option value="Mujer">Mujer</option>
+
+        <option value="Unisex">Unisex</option>
+
+        <option value="Niños">Niños</option>
+      </select>
+    </section>
+
+    <section id="productos" class="productos"></section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

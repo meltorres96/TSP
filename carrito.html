@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="shortcut icon"
+      href="https://png.pngtree.com/png-vector/20261016/ourmid/pngtree-vibrant-teal-and-orange-summer-flip-flop-sandal-png-image_20301429.webp"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header>
+      <h1>Mi Carrito</h1>
+
+      <button onclick="window.location.href = 'tienda.html'">
+        Seguir Comprando
+      </button>
+    </header>
+
+    <section class="carrito">
+      <ul id="listaCarrito"></ul>
+
+      <h2>
+        Total: $
+        <span id="total"> 0 </span>
+      </h2>
+
+      <button class="vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
