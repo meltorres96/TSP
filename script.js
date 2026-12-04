@@ -45,10 +45,7 @@ function iniciarSesion() {
   }
 }
 
-if (
-  window.location.pathname.includes("tienda.html") ||
-  window.location.pathname.includes("carrito.html")
-) {
+if (window.location.pathname.includes("tienda.html")) {
   const sesion = localStorage.getItem("sesionActiva");
 
   if (sesion !== "true") {
@@ -268,6 +265,10 @@ function disponible(producto) {
   );
 }
 
+function refrescarProductos() {
+  if (document.getElementById("productos")) aplicarFiltros();
+}
+
 function guardarCarrito() {
   localStorage.setItem("carrito", JSON.stringify(carrito));
 }
@@ -407,17 +408,11 @@ function abrirDetalle(i) {
   document.getElementById("detalleAgregar").disabled = hay === 0;
   document.getElementById("detalleAgregar").onclick = () => {
     agregarCarrito(i, document.getElementById("detalleCantidad").value);
-    cerrarDetalle();
+    cerrarDrawer("modalDetalle");
   };
   actualizarBotonesCantidad();
 
-  const modal = document.getElementById("modalDetalle");
-  modal.classList.remove("invisible");
-  // forzar un frame para que la transición de entrada se anime
-  requestAnimationFrame(() => {
-    document.getElementById("detalleFondo").classList.remove("opacity-0");
-    document.getElementById("detallePanel").classList.remove("translate-x-full");
-  });
+  abrirDrawer("modalDetalle");
 }
 
 function cambiarCantidad(delta) {
@@ -438,17 +433,41 @@ function actualizarBotonesCantidad() {
   document.getElementById("detalleMas").disabled = max === 0 || valor >= max;
 }
 
-function cerrarDetalle() {
-  document.getElementById("detalleFondo").classList.add("opacity-0");
-  document.getElementById("detallePanel").classList.add("translate-x-full");
-  setTimeout(() => {
-    document.getElementById("modalDetalle").classList.add("invisible");
-  }, 300);
+function abrirDrawer(id) {
+  // un solo drawer abierto a la vez
+  ["modalDetalle", "modalCarrito"].forEach((otro) => {
+    if (otro !== id) cerrarDrawer(otro);
+  });
+
+  const raiz = document.getElementById(id);
+  raiz.classList.remove("invisible");
+  // forzar un frame para que la transición de entrada se anime
+  requestAnimationFrame(() => {
+    raiz.children[0].classList.remove("opacity-0");
+    raiz.children[1].classList.remove("translate-x-full");
+  });
+}
+
+function cerrarDrawer(id) {
+  const raiz = document.getElementById(id);
+
+  if (!raiz || raiz.classList.contains("invisible")) return;
+
+  raiz.children[0].classList.add("opacity-0");
+  raiz.children[1].classList.add("translate-x-full");
+  setTimeout(() => raiz.classList.add("invisible"), 300);
+}
+
+function abrirCarrito() {
+  document.getElementById("compraExitosa").classList.add("hidden");
+  actualizarCarrito();
+  abrirDrawer("modalCarrito");
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && document.getElementById("modalDetalle")) {
-    cerrarDetalle();
+  if (e.key === "Escape") {
+    cerrarDrawer("modalDetalle");
+    cerrarDrawer("modalCarrito");
   }
 });
 
@@ -480,6 +499,7 @@ function agregarCarrito(i, cantidad) {
 
   guardarCarrito();
   actualizarContador();
+  actualizarCarrito();
   aplicarFiltros();
 }
 
@@ -509,16 +529,24 @@ function actualizarCarrito() {
       total += c.precio * cantidad;
       unidades += cantidad;
 
+      const original = productos.find((p) => p.nombre === c.nombre);
+      const imagen = original ? original.imagen : "";
+
       return `
-        <li class="flex items-center justify-between gap-4 py-4">
-          <span>
-            ${c.nombre}
+        <li class="flex items-center gap-4 py-4">
+          <img
+            class="h-16 w-16 shrink-0 rounded-lg border border-gray-200 object-contain"
+            src="${imagen}"
+            alt="${c.nombre}"
+          >
+          <span class="min-w-0 flex-1">
+            <span class="block text-sm font-medium leading-snug">${c.nombre}</span>
             <span class="block text-sm text-gray-500">
               ${cantidad} × ${formato(c.precio)} = ${formato(c.precio * cantidad)}
             </span>
           </span>
           <button
-            class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-white transition hover:bg-red-700"
+            class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-sm text-white transition hover:bg-red-700"
             onclick="eliminarProducto(${index})"
           >
             Eliminar
@@ -536,6 +564,7 @@ function eliminarProducto(index) {
   guardarCarrito();
   actualizarCarrito();
   actualizarContador();
+  refrescarProductos();
 }
 
 function vaciarCarrito() {
@@ -543,6 +572,7 @@ function vaciarCarrito() {
   localStorage.removeItem("carrito");
   actualizarCarrito();
   actualizarContador();
+  refrescarProductos();
 }
 
 function comprar() {

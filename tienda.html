@@ -22,7 +22,7 @@
           <button class="cursor-pointer rounded-md bg-white/20 px-4 py-2 font-semibold text-white transition hover:bg-white/30" onclick="cerrarSesion()">Cerrar Sesión</button>
           <button
             class="cursor-pointer rounded-md bg-white px-4 py-2 font-semibold text-[#42806b] transition hover:bg-gray-100"
-            onclick="window.location.href = 'carrito.html'"
+            onclick="abrirCarrito()"
           >
             Carrito (<span id="cantidadArticulos">0</span>)
           </button>
@@ -134,59 +134,39 @@
       ></section>
     </main>
 
-    <div
-      id="modalDetalle"
-      class="invisible fixed inset-0 z-30 transition-[visibility] duration-300"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="detalleNombre"
-    >
-      <div
-        id="detalleFondo"
-        class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300"
-        onclick="cerrarDetalle()"
-      ></div>
+    <!-- Drawer: detalle del producto -->
+    <div id="modalDetalle" class="invisible fixed inset-0 z-30 transition-[visibility] duration-300" role="dialog" aria-modal="true" aria-labelledby="detalleNombre">
+      <div id="detalleFondo" class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300" onclick="cerrarDrawer('modalDetalle')"></div>
 
-      <aside
-        id="detallePanel"
-        class="absolute right-0 top-0 h-full w-full translate-x-full overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-300 sm:w-[45vw] sm:min-w-[380px]"
-      >
-        <button
-          class="absolute right-4 top-3 cursor-pointer text-3xl leading-none text-gray-500 hover:text-gray-800"
-          onclick="cerrarDetalle()"
-          aria-label="Cerrar"
-        >
-          &times;
-        </button>
-        <img id="detalleImagen" class="mx-auto mt-6 h-72 w-full object-contain" alt="" />
-        <h2 id="detalleNombre" class="mt-4 text-xl font-bold"></h2>
-        <p id="detalleDescripcion" class="mt-2 text-gray-700"></p>
-        <dl class="mt-4 grid grid-cols-3 gap-3 text-center">
-          <div class="rounded-lg bg-gray-50 p-3">
-            <dt class="text-sm text-gray-500">Precio</dt>
-            <dd id="detallePrecio" class="font-bold text-[#42806b]"></dd>
-          </div>
-          <div class="rounded-lg bg-gray-50 p-3">
-            <dt class="text-sm text-gray-500">Categoría</dt>
-            <dd id="detalleCategoria" class="font-semibold"></dd>
-          </div>
-          <div class="rounded-lg bg-gray-50 p-3">
-            <dt class="text-sm text-gray-500">Stock</dt>
-            <dd id="detalleStock" class="font-semibold"></dd>
-          </div>
-        </dl>
-        <div class="mt-6 flex items-center justify-between gap-4">
+      <aside id="detallePanel" class="absolute right-0 top-0 flex h-full w-full translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 sm:w-[45vw] sm:min-w-[380px]">
+        <div class="flex items-center justify-between border-b border-gray-200 px-6 py-3">
+          <h2 class="text-lg font-semibold text-gray-700">Detalle del producto</h2>
+          <button class="cursor-pointer text-3xl leading-none text-gray-500 hover:text-gray-800" onclick="cerrarDrawer('modalDetalle')" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6">
+          <img id="detalleImagen" class="mx-auto h-72 w-full object-contain" alt="" />
+          <h3 id="detalleNombre" class="mt-4 text-xl font-bold"></h3>
+          <p id="detalleDescripcion" class="mt-2 text-gray-700"></p>
+          <dl class="mt-4 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-lg bg-gray-50 p-3">
+              <dt class="text-sm text-gray-500">Precio</dt>
+              <dd id="detallePrecio" class="font-bold text-[#42806b]"></dd>
+            </div>
+            <div class="rounded-lg bg-gray-50 p-3">
+              <dt class="text-sm text-gray-500">Categoría</dt>
+              <dd id="detalleCategoria" class="font-semibold"></dd>
+            </div>
+            <div class="rounded-lg bg-gray-50 p-3">
+              <dt class="text-sm text-gray-500">Stock</dt>
+              <dd id="detalleStock" class="font-semibold"></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex items-center justify-between gap-4 border-t border-gray-200 bg-white px-6 py-4">
           <div class="flex items-center gap-2">
-            <button
-              id="detalleMenos"
-              type="button"
-              title="Disminuir cantidad"
-              aria-label="Disminuir cantidad"
-              class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent"
-              onclick="cambiarCantidad(-1)"
-            >
-              <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-440v-80h560v80H200Z"/></svg>
-            </button>
+            <button id="detalleMenos" type="button" title="Disminuir cantidad" aria-label="Disminuir cantidad" class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent" onclick="cambiarCantidad(-1)"><svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-440v-80h560v80H200Z"/></svg></button>
             <input
               id="detalleCantidad"
               type="number"
@@ -195,16 +175,7 @@
               oninput="actualizarBotonesCantidad()"
               class="w-16 rounded-md border border-gray-300 p-2 text-center disabled:bg-gray-100 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
             />
-            <button
-              id="detalleMas"
-              type="button"
-              title="Aumentar cantidad"
-              aria-label="Aumentar cantidad"
-              class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent"
-              onclick="cambiarCantidad(1)"
-            >
-              <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
-            </button>
+            <button id="detalleMas" type="button" title="Aumentar cantidad" aria-label="Aumentar cantidad" class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent" onclick="cambiarCantidad(1)"><svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg></button>
           </div>
           <button
             id="detalleAgregar"
@@ -212,6 +183,57 @@
           >
             Agregar al carrito
           </button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Drawer: carrito -->
+    <div id="modalCarrito" class="invisible fixed inset-0 z-30 transition-[visibility] duration-300" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
+      <div id="carritoFondo" class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300" onclick="cerrarDrawer('modalCarrito')"></div>
+
+      <aside id="carritoPanel" class="absolute right-0 top-0 flex h-full w-full translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 sm:w-[45vw] sm:min-w-[380px]">
+        <div class="flex items-center justify-between border-b border-gray-200 px-6 py-3">
+          <h2 id="tituloCarrito" class="text-lg font-semibold text-gray-700">Mi carrito</h2>
+          <button class="cursor-pointer text-3xl leading-none text-gray-500 hover:text-gray-800" onclick="cerrarDrawer('modalCarrito')" aria-label="Cerrar">&times;</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 py-2">
+          <div
+            id="compraExitosa"
+            class="my-4 hidden rounded-xl border border-green-300 bg-green-50 p-4 text-green-800"
+          >
+            <p class="font-bold">¡Compra realizada con éxito!</p>
+            <p id="resumenCompra" class="text-sm"></p>
+          </div>
+
+          <p id="carritoVacio" class="hidden py-10 text-center text-gray-500">
+            Tu carrito está vacío.
+          </p>
+
+          <ul id="listaCarrito" class="divide-y divide-gray-200"></ul>
+        </div>
+
+        <div id="accionesCarrito" class="hidden border-t border-gray-200 bg-white px-6 py-4">
+          <div class="mb-3 flex items-center justify-between">
+            <p class="text-gray-600">
+              Artículos: <span id="unidadesCarrito" class="font-semibold">0</span>
+            </p>
+            <p class="text-xl font-bold">Total: $<span id="total">0</span></p>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="flex-1 cursor-pointer rounded-md bg-green-600 px-5 py-2.5 font-semibold text-white transition hover:bg-green-700"
+              onclick="comprar()"
+            >
+              Comprar
+            </button>
+            <button
+              class="flex-1 cursor-pointer rounded-md bg-red-600 px-5 py-2.5 font-semibold text-white transition hover:bg-red-700"
+              onclick="vaciarCarrito()"
+            >
+              Vaciar Carrito
+            </button>
+          </div>
         </div>
       </aside>
     </div>
