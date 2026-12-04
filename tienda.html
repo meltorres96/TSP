@@ -11,50 +11,138 @@
       type="image/x-icon"
     />
   </head>
-  <body class="bg-gray-100 font-sans">
-    <header class="bg-[#42806b] p-8 text-center text-white">
-      <h1 class="text-3xl font-bold">Zandali</h1>
+  <body class="min-h-screen bg-gray-100 font-sans">
+    <nav class="bg-[#42806b] text-white shadow">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+        <div class="flex items-center gap-3">
+          <button class="cursor-pointer rounded-md bg-white/20 px-4 py-2 font-semibold text-white transition hover:bg-white/30" onclick="cerrarSesion()">Cerrar Sesión</button>
+          <button
+            class="cursor-pointer rounded-md bg-white px-4 py-2 font-semibold text-[#42806b] transition hover:bg-gray-100"
+            onclick="window.location.href = 'carrito.html'"
+          >
+            Carrito (<span id="cantidadArticulos">0</span>)
+          </button>
+        </div>
+        <h1 class="text-2xl font-bold">Zandali</h1>
+      </div>
+    </nav>
 
-      <p class="mt-2">
+    <main class="mx-auto max-w-7xl px-6 py-8">
+      <p class="mb-4 text-gray-700">
         Productos disponibles:
-        <span id="contadorProductos"></span>
+        <span id="contadorProductos" class="font-bold"></span>
       </p>
 
-      <div class="mt-5 flex flex-wrap justify-center gap-2">
+      <section class="mb-8 rounded-xl bg-white p-4 shadow-md">
+        <div class="flex flex-wrap items-end gap-4">
+          <label class="min-w-[220px] flex-1">
+            <span class="mb-1 block text-sm text-gray-600">Buscar por nombre</span>
+            <input
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30"
+              type="text"
+              id="buscador"
+              placeholder="Buscar producto..."
+              oninput="aplicarFiltros()"
+            />
+          </label>
+
+          <label class="min-w-[180px]">
+            <span class="mb-1 block text-sm text-gray-600">Categoría</span>
+            <select class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" id="categoria" onchange="aplicarFiltros()">
+              <option value="Todos">Todas las categorías</option>
+              <option value="Hombre">Hombre</option>
+              <option value="Mujer">Mujer</option>
+              <option value="Unisex">Unisex</option>
+              <option value="Niños">Niños</option>
+            </select>
+          </label>
+
+          <label class="w-32">
+            <span class="mb-1 block text-sm text-gray-600">Precio mín.</span>
+            <input class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" type="number" min="0" id="precioMin" placeholder="0" oninput="aplicarFiltros()" />
+          </label>
+
+          <label class="w-32">
+            <span class="mb-1 block text-sm text-gray-600">Precio máx.</span>
+            <input class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" type="number" min="0" id="precioMax" placeholder="Sin límite" oninput="aplicarFiltros()" />
+          </label>
+
+          <label class="min-w-[170px]">
+            <span class="mb-1 block text-sm text-gray-600">Ordenar por</span>
+            <select class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" id="orden" onchange="aplicarFiltros()">
+              <option value="">Sin orden</option>
+              <option value="asc">Precio: menor a mayor</option>
+              <option value="desc">Precio: mayor a menor</option>
+            </select>
+          </label>
+
+          <label class="flex items-center gap-2 pb-2.5 text-sm text-gray-700">
+            <input type="checkbox" id="soloStock" onchange="aplicarFiltros()" />
+            Solo con stock
+          </label>
+
+          <button
+            class="cursor-pointer rounded-lg px-3 py-2.5 text-sm text-[#42806b] underline"
+            onclick="limpiarFiltros()"
+          >
+            Limpiar filtros
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="productos"
+        class="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5"
+      ></section>
+    </main>
+
+    <div
+      id="modalDetalle"
+      class="fixed inset-0 z-10 hidden items-center justify-center bg-black/60 p-4"
+      onclick="if (event.target === this) cerrarDetalle()"
+    >
+      <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
         <button
-          class="cursor-pointer rounded-md bg-white px-4 py-2.5 font-semibold text-[#42806b] transition hover:bg-gray-100"
-          onclick="window.location.href = 'carrito.html'"
+          class="absolute right-4 top-3 cursor-pointer text-3xl leading-none text-gray-500 hover:text-gray-800"
+          onclick="cerrarDetalle()"
+          aria-label="Cerrar"
         >
-          Carrito (<span id="cantidadArticulos"> 0 </span>)
+          &times;
         </button>
-
-        <button class="cursor-pointer rounded-md bg-white/20 px-4 py-2.5 font-semibold text-white transition hover:bg-white/30" onclick="cerrarSesion()">Cerrar Sesión</button>
+        <img id="detalleImagen" class="mx-auto h-72 w-full object-contain" alt="" />
+        <h2 id="detalleNombre" class="mt-4 text-xl font-bold"></h2>
+        <p id="detalleDescripcion" class="mt-2 text-gray-700"></p>
+        <dl class="mt-4 grid grid-cols-3 gap-4 text-center">
+          <div class="rounded-lg bg-gray-50 p-3">
+            <dt class="text-sm text-gray-500">Precio</dt>
+            <dd id="detallePrecio" class="font-bold text-[#42806b]"></dd>
+          </div>
+          <div class="rounded-lg bg-gray-50 p-3">
+            <dt class="text-sm text-gray-500">Categoría</dt>
+            <dd id="detalleCategoria" class="font-semibold"></dd>
+          </div>
+          <div class="rounded-lg bg-gray-50 p-3">
+            <dt class="text-sm text-gray-500">Stock</dt>
+            <dd id="detalleStock" class="font-semibold"></dd>
+          </div>
+        </dl>
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <input
+            id="detalleCantidad"
+            type="number"
+            min="1"
+            value="1"
+            class="w-20 rounded-md border border-gray-300 p-2 text-center disabled:bg-gray-100"
+          />
+          <button
+            id="detalleAgregar"
+            class="cursor-pointer rounded-md bg-green-600 px-5 py-2.5 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+          >
+            Agregar al carrito
+          </button>
+        </div>
       </div>
-    </header>
-
-    <section class="m-5 flex flex-wrap justify-center gap-5">
-      <input
-        class="rounded-lg border border-gray-300 bg-white p-3 focus:border-[#42806b] focus:outline-none"
-        type="text"
-        id="buscador"
-        placeholder="Buscar producto..."
-        onkeyup="buscarProducto()"
-      />
-
-      <select class="rounded-lg border border-gray-300 bg-white p-3 focus:border-[#42806b] focus:outline-none" id="categoria" onchange="filtrarCategoria()">
-        <option value="Todos">Todas las categorías</option>
-
-        <option value="Hombre">Hombre</option>
-
-        <option value="Mujer">Mujer</option>
-
-        <option value="Unisex">Unisex</option>
-
-        <option value="Niños">Niños</option>
-      </select>
-    </section>
-
-    <section id="productos" class="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5 p-8"></section>
+    </div>
 
     <script src="script.js"></script>
   </body>

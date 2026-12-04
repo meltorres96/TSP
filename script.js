@@ -66,6 +66,7 @@ const productos = [
   {
     nombre: "Sandalias Bavaro Para Hombre 199852",
     precio: 62937,
+    descripcion: "Sandalias para hombre, modelo Bavaro 199852.",
     categoria: "Hombre",
     stock: 8,
     imagen:
@@ -74,6 +75,7 @@ const productos = [
   {
     nombre: "Sandalias Planas De Meter Robyn Para Mujer",
     precio: 66087,
+    descripcion: "Sandalias planas de meter para mujer, modelo Robyn.",
     categoria: "Mujer",
     stock: 10,
     imagen:
@@ -82,6 +84,7 @@ const productos = [
   {
     nombre: "Sandalia Para Mujer Con Tiras Evacol 0896-002",
     precio: 39900,
+    descripcion: "Sandalia para mujer con tiras, referencia Evacol 0896-002.",
     categoria: "Mujer",
     stock: 6,
     imagen:
@@ -90,6 +93,7 @@ const productos = [
   {
     nombre: "Zuecos Sandalias Eva Antideslizantes Zapatos Clásico Cómodos",
     precio: 85944,
+    descripcion: "Zuecos tipo sandalia en EVA para hombre, antideslizantes y cómodos, de estilo clásico.",
     categoria: "Hombre",
     stock: 12,
     imagen:
@@ -98,6 +102,7 @@ const productos = [
   {
     nombre: "Sandalias De Hombre Verano Playa Suela Gruesa Antideslizante",
     precio: 92886,
+    descripcion: "Sandalias de verano para hombre, ideales para la playa, con suela gruesa antideslizante.",
     categoria: "Hombre",
     stock: 9,
     imagen:
@@ -106,6 +111,7 @@ const productos = [
   {
     nombre: "Sandalia Capellada Evacol 0438-000 Para Mujer Con Suela Alta",
     precio: 120000,
+    descripcion: "Sandalia para mujer con suela alta, referencia Evacol 0438-000.",
     categoria: "Mujer",
     stock: 20,
     imagen:
@@ -114,6 +120,7 @@ const productos = [
   {
     nombre: "Sandalias Cómodas De Suela Blanda For Mujer Jy518",
     precio: 85864,
+    descripcion: "Sandalias cómodas para mujer con suela blanda, referencia Jy518.",
     categoria: "Mujer",
     stock: 15,
     imagen:
@@ -122,6 +129,7 @@ const productos = [
   {
     nombre: "Sandalias Planas Versátiles, Sandalias Deportivas For",
     precio: 94057,
+    descripcion: "Sandalias planas versátiles de estilo deportivo para mujer.",
     categoria: "Mujer",
     stock: 18,
     imagen:
@@ -131,6 +139,7 @@ const productos = [
     nombre:
       "Sandalias Hombre Ligeras Ortopédicas Chanclas Ultra Cómodas Eva Pro",
     precio: 65079,
+    descripcion: "Sandalias Hombre Ligeras Ortopédicas Chanclas Ultra Cómodas Eva Pro.",
     categoria: "Hombre",
     stock: 14,
     imagen:
@@ -140,6 +149,7 @@ const productos = [
     nombre:
       "Sandalias Ligeras Ortopédicas Unisex Chanclas Ultra Cómodas Protech",
     precio: 38285,
+    descripcion: "Sandalias Ligeras Ortopédicas Unisex Chanclas Ultra Cómodas Protech.",
     categoria: "Unisex",
     stock: 12,
     imagen:
@@ -148,6 +158,7 @@ const productos = [
   {
     nombre: "Sandalias Hombre Brahma Lw1595 Camel",
     precio: 399900,
+    descripcion: "Sandalias para hombre Brahma, referencia Lw1595, color camel.",
     categoria: "Hombre",
     stock: 16,
     imagen:
@@ -156,6 +167,7 @@ const productos = [
   {
     nombre: "Chanclas adidas Casual Adilette Lumia Unisex Marrón Jp9579",
     precio: 159950,
+    descripcion: "Chanclas adidas Adilette Lumia unisex, color marrón, referencia Jp9579.",
     categoria: "Unisex",
     stock: 11,
     imagen:
@@ -164,6 +176,7 @@ const productos = [
   {
     nombre: "Zuecos Reload Air Golty Unisex",
     precio: 71910,
+    descripcion: "Zuecos Reload Air Golty para hombre y mujer.",
     categoria: "Unisex",
     stock: 10,
     imagen:
@@ -172,6 +185,7 @@ const productos = [
   {
     nombre: "K Sandalias Deportivas Unisex Con Punta Cerrada",
     precio: 80304,
+    descripcion: "Sandalias deportivas unisex con punta cerrada.",
     categoria: "Unisex",
     stock: 22,
     imagen:
@@ -180,6 +194,7 @@ const productos = [
   {
     nombre: "Sandalias Antideslizantes Chanclas Cómodas Cloud 3d Unisex",
     precio: 31960,
+    descripcion: "Sandalias unisex antideslizantes tipo chancla, modelo Cloud 3D.",
     categoria: "Unisex",
     stock: 20,
     imagen:
@@ -188,6 +203,7 @@ const productos = [
   {
     nombre: "Sandalias Planas Stivi Para Niña 210255",
     precio: 69237,
+    descripcion: "Sandalias planas Stivi para niña, referencia 210255.",
     categoria: "Niños",
     stock: 8,
     imagen:
@@ -196,6 +212,7 @@ const productos = [
   {
     nombre: "Sandalias Tiburón Shark para Niño Chanclas Eva Ligeras Suaves",
     precio: 23265,
+    descripcion: "Sandalias tiburón Shark para niño, chanclas en EVA ligeras y suaves.",
     categoria: "Niños",
     stock: 17,
     imagen:
@@ -204,6 +221,7 @@ const productos = [
   {
     nombre: "Sandalias Infantiles Para Niña Casual Y Elegantes",
     precio: 63900,
+    descripcion: "Sandalias infantiles para niña, de estilo casual y elegante.",
     categoria: "Niños",
     stock: 13,
     imagen:
@@ -212,6 +230,7 @@ const productos = [
   {
     nombre: "Sandalias Para Niño 201065",
     precio: 66087,
+    descripcion: "Sandalias para niño, referencia 201065.",
     categoria: "Niños",
     stock: 25,
     imagen:
@@ -220,6 +239,7 @@ const productos = [
   {
     nombre: "Sandalias Para Niñas Con Suela Antideslizante Y Diseño Cómod",
     precio: 36283,
+    descripcion: "Sandalias para niñas con suela antideslizante y diseño cómodo.",
     categoria: "Niños",
     stock: 15,
     imagen:
@@ -227,12 +247,29 @@ const productos = [
   },
 ];
 
+const normalizar = (t) =>
+  t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+const formato = (n) => "$" + n.toLocaleString("es-CO");
+
 let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+let vendidos = JSON.parse(localStorage.getItem("vendidos")) || {};
 
-if (document.getElementById("productos")) {
-  mostrarProductos(productos);
+function enCarrito(nombre) {
+  return carrito
+    .filter((c) => c.nombre === nombre)
+    .reduce((suma, c) => suma + (c.cantidad || 1), 0);
+}
 
-  document.getElementById("contadorProductos").innerText = productos.length;
+function disponible(producto) {
+  return Math.max(
+    0,
+    producto.stock - (vendidos[producto.nombre] || 0) - enCarrito(producto.nombre),
+  );
+}
+
+function guardarCarrito() {
+  localStorage.setItem("carrito", JSON.stringify(carrito));
 }
 
 function mostrarProductos(lista) {
@@ -240,109 +277,151 @@ function mostrarProductos(lista) {
 
   if (!contenedor) return;
 
-  contenedor.innerHTML = "";
+  document.getElementById("contadorProductos").innerText = lista.length;
 
-  lista.forEach((producto) => {
-    contenedor.innerHTML += `
-        <div class="rounded-xl bg-white p-4 text-center shadow-md">
+  if (lista.length === 0) {
+    contenedor.innerHTML =
+      '<p class="col-span-full py-10 text-center text-gray-500">No se encontraron productos con esos filtros.</p>';
+    return;
+  }
 
+  contenedor.innerHTML = lista
+    .map((producto) => {
+      const i = productos.indexOf(producto);
+      const hay = disponible(producto);
+
+      return `
+        <div class="flex flex-col rounded-xl bg-white p-4 text-center shadow-md">
           <img
-            class="h-56 w-full rounded-lg object-contain"
+            class="h-56 w-full cursor-pointer rounded-lg object-contain transition hover:scale-105"
             src="${producto.imagen}"
+            alt="${producto.nombre}"
+            title="Ver detalle"
+            onclick="abrirDetalle(${i})"
           >
-
-          <h3 class="mt-3 text-lg font-semibold">
-            ${producto.nombre}
-          </h3>
-
-          <p class="font-bold text-[#42806b]">
-            $${producto.precio.toLocaleString()}
-          </p>
-
-          <p class="text-sm text-gray-600">
-            Categoría:
-            ${producto.categoria}
-          </p>
-
-          <p class="text-sm text-gray-600">
-            Stock:
-            ${producto.stock}
-          </p>
-
-          <button
-            class="mt-4 cursor-pointer rounded-md bg-green-600 px-4 py-2.5 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
-            onclick="
-            agregarCarrito(
-            '${producto.nombre}'
-            )
-            "
-            ${producto.stock === 0 ? "disabled" : ""}
-          >
-
-            ${producto.stock === 0 ? "Sin Stock" : "Agregar al carrito"}
-
-          </button>
-
-        </div>
-      `;
-  });
+          <h3 class="mt-3 text-lg font-semibold">${producto.nombre}</h3>
+          <p class="font-bold text-[#42806b]">${formato(producto.precio)}</p>
+          <p class="text-sm text-gray-600">Categoría: ${producto.categoria}</p>
+          <p class="text-sm text-gray-600">Stock: ${hay}</p>
+          <div class="mt-auto flex items-center justify-center gap-2 pt-4">
+            <input
+              id="cant-${i}"
+              type="number"
+              min="1"
+              max="${hay}"
+              value="1"
+              ${hay === 0 ? "disabled" : ""}
+              class="w-16 rounded-md border border-gray-300 p-2 text-center disabled:bg-gray-100"
+            >
+            <button
+              class="cursor-pointer rounded-md bg-green-600 px-4 py-2.5 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+              onclick="agregarCarrito(${i}, document.getElementById('cant-${i}').value)"
+              ${hay === 0 ? "disabled" : ""}
+            >
+              ${hay === 0 ? "Sin stock" : "Agregar"}
+            </button>
+          </div>
+        </div>`;
+    })
+    .join("");
 }
 
-function buscarProducto() {
-  const texto = document.getElementById("buscador").value.toLowerCase();
-
-  const filtrados = productos.filter((producto) =>
-    producto.nombre.toLowerCase().includes(texto),
-  );
-
-  mostrarProductos(filtrados);
-}
-
-function filtrarCategoria() {
+function aplicarFiltros() {
+  const texto = normalizar(document.getElementById("buscador").value.trim());
   const categoria = document.getElementById("categoria").value;
+  const min = parseFloat(document.getElementById("precioMin").value);
+  const max = parseFloat(document.getElementById("precioMax").value);
+  const soloStock = document.getElementById("soloStock").checked;
+  const orden = document.getElementById("orden").value;
 
-  if (categoria === "Todos") {
-    mostrarProductos(productos);
-
-    return;
-  }
-
-  const filtrados = productos.filter(
-    (producto) => producto.categoria === categoria,
+  let filtrados = productos.filter(
+    (p) =>
+      normalizar(p.nombre).includes(texto) &&
+      (categoria === "Todos" || p.categoria === categoria) &&
+      (isNaN(min) || p.precio >= min) &&
+      (isNaN(max) || p.precio <= max) &&
+      (!soloStock || disponible(p) > 0),
   );
+
+  if (orden === "asc") filtrados.sort((a, b) => a.precio - b.precio);
+  if (orden === "desc") filtrados.sort((a, b) => b.precio - a.precio);
 
   mostrarProductos(filtrados);
 }
 
-function agregarCarrito(nombre) {
-  const producto = productos.find((p) => p.nombre === nombre);
+function limpiarFiltros() {
+  document.getElementById("buscador").value = "";
+  document.getElementById("categoria").value = "Todos";
+  document.getElementById("precioMin").value = "";
+  document.getElementById("precioMax").value = "";
+  document.getElementById("soloStock").checked = false;
+  document.getElementById("orden").value = "";
+  aplicarFiltros();
+}
 
-  if (producto.stock <= 0) {
-    alert("No hay más unidades disponibles.");
+function abrirDetalle(i) {
+  const p = productos[i];
+  const hay = disponible(p);
 
+  document.getElementById("detalleImagen").src = p.imagen;
+  document.getElementById("detalleNombre").innerText = p.nombre;
+  document.getElementById("detalleDescripcion").innerText = p.descripcion;
+  document.getElementById("detallePrecio").innerText = formato(p.precio);
+  document.getElementById("detalleCategoria").innerText = p.categoria;
+  document.getElementById("detalleStock").innerText = hay;
+  document.getElementById("detalleCantidad").value = 1;
+  document.getElementById("detalleCantidad").max = hay;
+  document.getElementById("detalleCantidad").disabled = hay === 0;
+  document.getElementById("detalleAgregar").disabled = hay === 0;
+  document.getElementById("detalleAgregar").onclick = () => {
+    agregarCarrito(i, document.getElementById("detalleCantidad").value);
+    cerrarDetalle();
+  };
+  document.getElementById("modalDetalle").classList.remove("hidden");
+  document.getElementById("modalDetalle").classList.add("flex");
+}
+
+function cerrarDetalle() {
+  document.getElementById("modalDetalle").classList.add("hidden");
+  document.getElementById("modalDetalle").classList.remove("flex");
+}
+
+function agregarCarrito(i, cantidad) {
+  const producto = productos[i];
+  cantidad = parseInt(cantidad, 10);
+
+  if (isNaN(cantidad) || cantidad < 1) {
+    alert("Indica una cantidad válida (mínimo 1).");
     return;
   }
 
-  producto.stock--;
+  if (cantidad > disponible(producto)) {
+    alert("Solo hay " + disponible(producto) + " unidades disponibles.");
+    return;
+  }
 
-  carrito.push({
-    nombre: producto.nombre,
+  const linea = carrito.find((c) => c.nombre === producto.nombre);
 
-    precio: producto.precio,
-  });
+  if (linea) {
+    linea.cantidad = (linea.cantidad || 1) + cantidad;
+  } else {
+    carrito.push({
+      nombre: producto.nombre,
+      precio: producto.precio,
+      cantidad,
+    });
+  }
 
-  localStorage.setItem("carrito", JSON.stringify(carrito));
-
-  mostrarProductos(productos);
-
+  guardarCarrito();
   actualizarContador();
+  aplicarFiltros();
 }
 
 function actualizarContador() {
   const contador = document.getElementById("cantidadArticulos");
 
   if (contador) {
-    contador.innerText = carrito.length;
+    contador.innerText = carrito.reduce((s, c) => s + (c.cantidad || 1), 0);
   }
 }
 
@@ -351,80 +430,75 @@ function actualizarCarrito() {
 
   if (!lista) return;
 
-  lista.innerHTML = "";
+  const vacio = carrito.length === 0;
+  document.getElementById("carritoVacio").classList.toggle("hidden", !vacio);
+  document.getElementById("accionesCarrito").classList.toggle("hidden", vacio);
 
   let total = 0;
+  let unidades = 0;
 
-  carrito.forEach((producto, index) => {
-    lista.innerHTML += `
+  lista.innerHTML = carrito
+    .map((c, index) => {
+      const cantidad = c.cantidad || 1;
+      total += c.precio * cantidad;
+      unidades += cantidad;
+
+      return `
         <li class="flex items-center justify-between gap-4 py-4">
-
           <span>
-          ${producto.nombre}
-
-          -
-
-          $${producto.precio.toLocaleString()}
+            ${c.nombre}
+            <span class="block text-sm text-gray-500">
+              ${cantidad} × ${formato(c.precio)} = ${formato(c.precio * cantidad)}
+            </span>
           </span>
-
           <button
             class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-white transition hover:bg-red-700"
-            onclick="
-            eliminarProducto(
-            ${index}
-            )
-            "
+            onclick="eliminarProducto(${index})"
           >
             Eliminar
           </button>
+        </li>`;
+    })
+    .join("");
 
-        </li>
-      `;
-
-    total += producto.precio;
-  });
-
-  document.getElementById("total").innerText = total.toLocaleString();
+  document.getElementById("total").innerText = total.toLocaleString("es-CO");
+  document.getElementById("unidadesCarrito").innerText = unidades;
 }
 
 function eliminarProducto(index) {
-  const productoCarrito = carrito[index];
-
-  const productoOriginal = productos.find(
-    (p) => p.nombre === productoCarrito.nombre,
-  );
-
-  if (productoOriginal) {
-    productoOriginal.stock++;
-  }
-
   carrito.splice(index, 1);
-
-  localStorage.setItem("carrito", JSON.stringify(carrito));
-
+  guardarCarrito();
   actualizarCarrito();
   actualizarContador();
-  mostrarProductos(productos);
 }
 
 function vaciarCarrito() {
-  carrito.forEach((productoCarrito) => {
-    const productoOriginal = productos.find(
-      (p) => p.nombre === productoCarrito.nombre,
-    );
-
-    if (productoOriginal) {
-      productoOriginal.stock++;
-    }
-  });
-
   carrito = [];
-
   localStorage.removeItem("carrito");
-
   actualizarCarrito();
   actualizarContador();
-  mostrarProductos(productos);
+}
+
+function comprar() {
+  if (carrito.length === 0) return;
+
+  const total = carrito.reduce((s, c) => s + c.precio * (c.cantidad || 1), 0);
+  const unidades = carrito.reduce((s, c) => s + (c.cantidad || 1), 0);
+
+  carrito.forEach((c) => {
+    vendidos[c.nombre] = (vendidos[c.nombre] || 0) + (c.cantidad || 1);
+  });
+  localStorage.setItem("vendidos", JSON.stringify(vendidos));
+
+  vaciarCarrito();
+
+  document.getElementById("resumenCompra").innerText =
+    unidades + " artículo(s) por un total de " + formato(total) + ".";
+  document.getElementById("compraExitosa").classList.remove("hidden");
+}
+
+if (document.getElementById("productos")) {
+  aplicarFiltros();
 }
 
 actualizarContador();
