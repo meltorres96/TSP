@@ -346,6 +346,20 @@ function aplicarFiltros() {
   if (orden === "asc") filtrados.sort((a, b) => a.precio - b.precio);
   if (orden === "desc") filtrados.sort((a, b) => b.precio - a.precio);
 
+  document
+    .getElementById("puntoBuscar")
+    .classList.toggle("hidden", texto === "");
+  document
+    .getElementById("puntoFiltros")
+    .classList.toggle(
+      "hidden",
+      categoria === "Todos" &&
+        isNaN(min) &&
+        isNaN(max) &&
+        !soloStock &&
+        orden === "",
+    );
+
   mostrarProductos(filtrados);
 }
 
@@ -358,6 +372,24 @@ function limpiarFiltros() {
   document.getElementById("orden").value = "";
   aplicarFiltros();
 }
+
+function toggleBusqueda() {
+  const input = document.getElementById("buscador");
+  const oculto = input.classList.toggle("hidden");
+
+  if (!oculto) input.focus();
+}
+
+function toggleFiltros(evento) {
+  evento.stopPropagation();
+  document.getElementById("panelFiltros").classList.toggle("hidden");
+}
+
+document.addEventListener("click", () => {
+  const panel = document.getElementById("panelFiltros");
+
+  if (panel) panel.classList.add("hidden");
+});
 
 function abrirDetalle(i) {
   const p = productos[i];
