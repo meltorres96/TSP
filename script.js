@@ -244,31 +244,33 @@ function mostrarProductos(lista) {
 
   lista.forEach((producto) => {
     contenedor.innerHTML += `
-        <div class="card">
+        <div class="rounded-xl bg-white p-4 text-center shadow-md">
 
           <img
+            class="h-56 w-full rounded-lg object-contain"
             src="${producto.imagen}"
           >
 
-          <h3>
+          <h3 class="mt-3 text-lg font-semibold">
             ${producto.nombre}
           </h3>
 
-          <p>
+          <p class="font-bold text-[#42806b]">
             $${producto.precio.toLocaleString()}
           </p>
 
-          <p>
+          <p class="text-sm text-gray-600">
             Categoría:
             ${producto.categoria}
           </p>
 
-          <p>
+          <p class="text-sm text-gray-600">
             Stock:
             ${producto.stock}
           </p>
 
           <button
+            class="mt-4 cursor-pointer rounded-md bg-green-600 px-4 py-2.5 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"
             onclick="
             agregarCarrito(
             '${producto.nombre}'
@@ -355,16 +357,18 @@ function actualizarCarrito() {
 
   carrito.forEach((producto, index) => {
     lista.innerHTML += `
-        <li>
+        <li class="flex items-center justify-between gap-4 py-4">
 
+          <span>
           ${producto.nombre}
 
           -
 
           $${producto.precio.toLocaleString()}
+          </span>
 
           <button
-            class="eliminar"
+            class="cursor-pointer rounded-md bg-red-600 px-3 py-2 text-white transition hover:bg-red-700"
             onclick="
             eliminarProducto(
             ${index}

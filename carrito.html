@@ -4,31 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Carrito</title>
-    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link
       rel="shortcut icon"
       href="https://png.pngtree.com/png-vector/20261016/ourmid/pngtree-vibrant-teal-and-orange-summer-flip-flop-sandal-png-image_20301429.webp"
       type="image/x-icon"
     />
   </head>
-  <body>
-    <header>
-      <h1>Mi Carrito</h1>
+  <body class="bg-gray-100 font-sans">
+    <header class="bg-[#42806b] p-8 text-center text-white">
+      <h1 class="text-3xl font-bold">Mi Carrito</h1>
 
-      <button onclick="window.location.href = 'tienda.html'">
+      <button
+        class="mt-5 cursor-pointer rounded-md bg-white px-4 py-2.5 font-semibold text-[#42806b] transition hover:bg-gray-100"
+        onclick="window.location.href = 'tienda.html'"
+      >
         Seguir Comprando
       </button>
     </header>
 
-    <section class="carrito">
-      <ul id="listaCarrito"></ul>
+    <section class="mx-auto my-10 max-w-3xl rounded-xl bg-white p-8 shadow-md">
+      <ul id="listaCarrito" class="divide-y divide-gray-200"></ul>
 
-      <h2>
+      <h2 class="mt-6 text-xl font-bold">
         Total: $
         <span id="total"> 0 </span>
       </h2>
 
-      <button class="vaciar" onclick="vaciarCarrito()">Vaciar Carrito</button>
+      <button
+        class="mt-4 cursor-pointer rounded-md bg-red-600 px-4 py-2.5 font-semibold text-white transition hover:bg-red-700"
+        onclick="vaciarCarrito()"
+      >Vaciar Carrito</button>
     </section>
 
     <script src="script.js"></script>

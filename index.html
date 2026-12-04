@@ -4,29 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Iniciar Sesión</title>
-    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
     <link
       rel="shortcut icon"
       href="https://png.pngtree.com/png-vector/20261016/ourmid/pngtree-vibrant-teal-and-orange-summer-flip-flop-sandal-png-image_20301429.webp"
       type="image/x-icon"
     />
   </head>
-  <body class="auth-body">
-    <div class="auth-card">
-      <h1>Zandali</h1>
-      <h2>Iniciar Sesión</h2>
+  <body class="flex min-h-screen items-center justify-center bg-gray-100 font-sans">
+    <div class="w-[350px] max-w-[92%] rounded-xl bg-white p-8 shadow-md">
+      <h1 class="text-center text-3xl font-bold text-[#42806b]">Zandali</h1>
+      <h2 class="mb-6 mt-1 text-center text-lg text-gray-600">Iniciar Sesión</h2>
 
-      <input type="email" id="correoLogin" placeholder="Correo electrónico" />
+      <input class="mb-4 w-full rounded-lg border border-gray-300 p-3 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" type="email" id="correoLogin" placeholder="Correo electrónico" />
 
-      <input type="password" id="passwordLogin" placeholder="Contraseña" />
+      <input class="mb-4 w-full rounded-lg border border-gray-300 p-3 focus:border-[#42806b] focus:outline-none focus:ring-2 focus:ring-[#42806b]/30" type="password" id="passwordLogin" placeholder="Contraseña" />
 
-      <button onclick="iniciarSesion()">Iniciar Sesión</button>
+      <button class="mb-4 w-full rounded-lg bg-[#42806b] p-3 font-semibold text-white transition hover:bg-[#356654]" onclick="iniciarSesion()">Iniciar Sesión</button>
 
-      <p id="mensajeLogin"></p>
+      <p id="mensajeLogin" class="mb-3 text-center text-sm text-red-600"></p>
 
-      <p>
+      <p class="text-center text-sm text-gray-600">
         ¿No tienes una cuenta?
-        <a href="registro.html"> Regístrate aquí </a>
+        <a class="font-semibold text-[#42806b] hover:underline" href="registro.html"> Regístrate aquí </a>
       </p>
     </div>
 
