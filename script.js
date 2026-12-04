@@ -409,14 +409,28 @@ function abrirDetalle(i) {
     agregarCarrito(i, document.getElementById("detalleCantidad").value);
     cerrarDetalle();
   };
-  document.getElementById("modalDetalle").classList.remove("hidden");
-  document.getElementById("modalDetalle").classList.add("flex");
+  const modal = document.getElementById("modalDetalle");
+  modal.classList.remove("invisible");
+  // forzar un frame para que la transición de entrada se anime
+  requestAnimationFrame(() => {
+    document.getElementById("detalleFondo").classList.remove("opacity-0");
+    document.getElementById("detallePanel").classList.remove("translate-x-full");
+  });
 }
 
 function cerrarDetalle() {
-  document.getElementById("modalDetalle").classList.add("hidden");
-  document.getElementById("modalDetalle").classList.remove("flex");
+  document.getElementById("detalleFondo").classList.add("opacity-0");
+  document.getElementById("detallePanel").classList.add("translate-x-full");
+  setTimeout(() => {
+    document.getElementById("modalDetalle").classList.add("invisible");
+  }, 300);
 }
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.getElementById("modalDetalle")) {
+    cerrarDetalle();
+  }
+});
 
 function agregarCarrito(i, cantidad) {
   const producto = productos[i];

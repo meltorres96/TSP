@@ -136,10 +136,21 @@
 
     <div
       id="modalDetalle"
-      class="fixed inset-0 z-30 hidden items-center justify-center bg-black/60 p-4"
-      onclick="if (event.target === this) cerrarDetalle()"
+      class="invisible fixed inset-0 z-30 transition-[visibility] duration-300"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detalleNombre"
     >
-      <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
+      <div
+        id="detalleFondo"
+        class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300"
+        onclick="cerrarDetalle()"
+      ></div>
+
+      <aside
+        id="detallePanel"
+        class="absolute right-0 top-0 h-full w-full translate-x-full overflow-y-auto bg-white p-6 shadow-2xl transition-transform duration-300 sm:w-[45vw] sm:min-w-[380px]"
+      >
         <button
           class="absolute right-4 top-3 cursor-pointer text-3xl leading-none text-gray-500 hover:text-gray-800"
           onclick="cerrarDetalle()"
@@ -147,10 +158,10 @@
         >
           &times;
         </button>
-        <img id="detalleImagen" class="mx-auto h-72 w-full object-contain" alt="" />
+        <img id="detalleImagen" class="mx-auto mt-6 h-72 w-full object-contain" alt="" />
         <h2 id="detalleNombre" class="mt-4 text-xl font-bold"></h2>
         <p id="detalleDescripcion" class="mt-2 text-gray-700"></p>
-        <dl class="mt-4 grid grid-cols-3 gap-4 text-center">
+        <dl class="mt-4 grid grid-cols-3 gap-3 text-center">
           <div class="rounded-lg bg-gray-50 p-3">
             <dt class="text-sm text-gray-500">Precio</dt>
             <dd id="detallePrecio" class="font-bold text-[#42806b]"></dd>
@@ -164,7 +175,7 @@
             <dd id="detalleStock" class="font-semibold"></dd>
           </div>
         </dl>
-        <div class="mt-5 flex items-center justify-center gap-3">
+        <div class="mt-6 flex items-center justify-center gap-3">
           <input
             id="detalleCantidad"
             type="number"
@@ -179,7 +190,7 @@
             Agregar al carrito
           </button>
         </div>
-      </div>
+      </aside>
     </div>
 
     <script src="script.js"></script>
