@@ -575,27 +575,227 @@ function vaciarCarrito() {
   refrescarProductos();
 }
 
+
+
 function comprar() {
   if (carrito.length === 0) return;
 
-  const total = carrito.reduce((s, c) => s + c.precio * (c.cantidad || 1), 0);
-  const unidades = carrito.reduce((s, c) => s + (c.cantidad || 1), 0);
+  const formulario = document.getElementById("formularioCompra");
+  const acciones = document.getElementById("accionesCarrito");
+  const mensaje = document.getElementById("compraExitosa");
 
-  carrito.forEach((c) => {
-    vendidos[c.nombre] = (vendidos[c.nombre] || 0) + (c.cantidad || 1);
+  mensaje.classList.add("hidden");
+  formulario.classList.remove("hidden");
+  acciones.classList.add("hidden");
+
+  formulario.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
   });
+}
+
+function cancelarCompra() {
+  document.getElementById("formularioCompra").classList.add("hidden");
+  document.getElementById("accionesCarrito").classList.remove("hidden");
+}
+
+function confirmarCompra(evento) {
+  evento.preventDefault();
+
+  if (carrito.length === 0) {
+    alert("El carrito está vacío.");
+    return;
+  }
+
+  const nombre = document.getElementById("nombreCompra").value.trim();
+  const telefono = document.getElementById("telefonoCompra").value.trim();
+  const direccion = document.getElementById("direccionCompra").value.trim();
+  const ciudad = document.getElementById("ciudadCompra").value.trim();
+  const correo = document.getElementById("correoCompra").value.trim();
+
+  if (!nombre || !telefono || !direccion || !ciudad || !correo) {
+    alert("Completa todos los datos del comprador.");
+    return;
+  }
+
+  const unidades = carrito.reduce(
+    (suma, item) => suma + item.cantidad, 0
+  );
+
+  const total = carrito.reduce(
+    (suma, item) => suma + item.precio * item.cantidad, 0
+  );
+
+  // Verificar existencias antes de confirmar
+  for (const item of carrito) {
+    const producto = productos.find(p => p.nombre === item.nombre);
+    const vendido = vendidos[item.nombre] || 0;
+
+    if (!producto || item.cantidad > producto.stock - vendido) {
+      alert("No hay existencias suficientes de " + item.nombre);
+      return;
+    }
+  }
+
+  const pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+
+  const pedido = {
+    numero: Date.now(),
+    fecha: new Date().toLocaleString("es-CO"),
+    comprador: {
+      nombre,
+      telefono,
+      direccion,
+      ciudad,
+      correo
+    },
+    productos: carrito.map(item => ({ ...item })),
+    unidades,
+    total,
+    estado: "Confirmado"
+  };
+
+  pedidos.push(pedido);
+
+  carrito.forEach(item => {
+    vendidos[item.nombre] =
+      (vendidos[item.nombre] || 0) + item.cantidad;
+  });
+
+  localStorage.setItem("pedidos", JSON.stringify(pedidos));
   localStorage.setItem("vendidos", JSON.stringify(vendidos));
 
-  vaciarCarrito();
+  carrito = [];
+  guardarCarrito();
+
+  document.getElementById("formularioCompra").classList.add("hidden");
+  document.getElementById("accionesCarrito").classList.add("hidden");
 
   document.getElementById("resumenCompra").innerText =
-    unidades + " artículo(s) por un total de " + formato(total) + ".";
+    "Pedido #" + pedido.numero +
+    " | " + unidades +
+    " artículo(s) por un total de " + formato(total) + ".";
+
   document.getElementById("compraExitosa").classList.remove("hidden");
+
+  actualizarContador();
+  actualizarCarrito();
+  refrescarProductos();
+
+  document.getElementById("formCompra").reset();
 }
 
-if (document.getElementById("productos")) {
-  aplicarFiltros();
+document.getElementById("formCompra").addEventListener(
+  "submit",
+  confirmarCompra
+);
+
+
+function cancelarCompra() {
+  document.getElementById("formularioCompra").classList.add("hidden");
+  document.getElementById("accionesCarrito").classList.remove("hidden");
 }
+
+function confirmarCompra(evento) {
+  evento.preventDefault();
+
+  if (carrito.length === 0) {
+    alert("El carrito está vacío.");
+    return;
+  }
+
+  const nombre = document.getElementById("nombreCompra").value.trim();
+  const telefono = document.getElementById("telefonoCompra").value.trim();
+  const direccion = document.getElementById("direccionCompra").value.trim();
+  const ciudad = document.getElementById("ciudadCompra").value.trim();
+  const correo = document.getElementById("correoCompra").value.trim();
+
+  if (!nombre || !telefono || !direccion || !ciudad || !correo) {
+    alert("Completa todos los datos del comprador.");
+    return;
+  }
+
+  const unidades = carrito.reduce(
+    (suma, producto) => suma + producto.cantidad,
+    0
+  );
+
+  const total = carrito.reduce(
+    (suma, producto) => suma + producto.precio * producto.cantidad,
+    0
+  );
+
+  // Verificar existencias antes de confirmar
+  for (const item of carrito) {
+    const producto = productos.find(p => p.nombre === item.nombre);
+    const vendido = vendidos[item.nombre] || 0;
+
+    if (!producto || item.cantidad > producto.stock - vendido) {
+      alert("No hay existencias suficientes de " + item.nombre);
+      return;
+    }
+  }
+
+  // Crear registro del pedido
+  const pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+
+  const pedido = {
+    numero: Date.now(),
+    fecha: new Date().toLocaleString("es-CO"),
+    comprador: {
+      nombre,
+      telefono,
+      direccion,
+      ciudad,
+      correo
+    },
+    productos: carrito.map(item => ({ ...item })),
+    unidades,
+    total,
+    estado: "Confirmado"
+  };
+
+  pedidos.push(pedido);
+
+  // Actualizar pedidos y existencias
+  carrito.forEach(item => {
+    vendidos[item.nombre] =
+      (vendidos[item.nombre] || 0) + item.cantidad;
+  });
+
+  localStorage.setItem("pedidos", JSON.stringify(pedidos));
+  localStorage.setItem("vendidos", JSON.stringify(vendidos));
+
+  // Limpiar carrito
+  carrito = [];
+  guardarCarrito();
+
+  document.getElementById("formularioCompra").classList.add("hidden");
+  document.getElementById("accionesCarrito").classList.add("hidden");
+
+  document.getElementById("resumenCompra").innerText =
+    "Pedido #" + pedido.numero +
+    " | " + unidades +
+    " artículo(s) por un total de " + formato(total) + ".";
+
+  document.getElementById("compraExitosa").classList.remove("hidden");
+
+  actualizarContador();
+  actualizarCarrito();
+  refrescarProductos();
+
+  // Limpiar formulario
+  document.getElementById("formCompra").reset();
+}
+
+// Conectar el formulario con la función de confirmación
+const formularioPedido = document.getElementById("formCompra");
+
+if (formularioPedido) {
+  formularioPedido.addEventListener("submit", confirmarCompra);
+}
+
 
 actualizarContador();
 actualizarCarrito();
+aplicarFiltros();

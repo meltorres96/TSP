@@ -198,13 +198,32 @@
         </div>
 
         <div class="flex-1 overflow-y-auto px-6 py-2">
-          <div
-            id="compraExitosa"
-            class="my-4 hidden rounded-xl border border-green-300 bg-green-50 p-4 text-green-800"
-          >
+          
+          <div id="formularioCompra" class="hidden my-4 rounded-xl border border-gray-200 bg-gray-50 p-4">
+            <h3 class="mb-3 text-lg font-bold text-gray-800">Datos del comprador</h3>
+
+            <form id="formCompra" class="space-y-3">
+              <input id="nombreCompra" type="text" placeholder="Nombre completo" required class="w-full rounded-lg border border-gray-300 p-3">
+              <input id="telefonoCompra" type="tel" placeholder="Teléfono" required class="w-full rounded-lg border border-gray-300 p-3">
+              <input id="direccionCompra" type="text" placeholder="Dirección" required class="w-full rounded-lg border border-gray-300 p-3">
+              <input id="ciudadCompra" type="text" placeholder="Ciudad" required class="w-full rounded-lg border border-gray-300 p-3">
+              <input id="correoCompra" type="email" placeholder="Correo electrónico" required class="w-full rounded-lg border border-gray-300 p-3">
+
+              <button type="submit" class="w-full rounded-lg bg-green-600 px-4 py-3 font-semibold text-white">
+                Confirmar compra
+              </button>
+
+              <button type="button" onclick="cancelarCompra()" class="w-full rounded-lg border border-gray-300 px-4 py-2">
+                Cancelar
+              </button>
+            </form>
+          </div>
+
+          <div id="compraExitosa" class="my-4 hidden rounded-xl border border-green-300 bg-green-50 p-4 text-green-800">
             <p class="font-bold">¡Compra realizada con éxito!</p>
             <p id="resumenCompra" class="text-sm"></p>
           </div>
+
 
           <p id="carritoVacio" class="hidden py-10 text-center text-gray-500">
             Tu carrito está vacío.
