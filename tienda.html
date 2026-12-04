@@ -175,14 +175,37 @@
             <dd id="detalleStock" class="font-semibold"></dd>
           </div>
         </dl>
-        <div class="mt-6 flex items-center justify-center gap-3">
-          <input
-            id="detalleCantidad"
-            type="number"
-            min="1"
-            value="1"
-            class="w-20 rounded-md border border-gray-300 p-2 text-center disabled:bg-gray-100"
-          />
+        <div class="mt-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button
+              id="detalleMenos"
+              type="button"
+              title="Disminuir cantidad"
+              aria-label="Disminuir cantidad"
+              class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent"
+              onclick="cambiarCantidad(-1)"
+            >
+              <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-440v-80h560v80H200Z"/></svg>
+            </button>
+            <input
+              id="detalleCantidad"
+              type="number"
+              min="1"
+              value="1"
+              oninput="actualizarBotonesCantidad()"
+              class="w-16 rounded-md border border-gray-300 p-2 text-center disabled:bg-gray-100 [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+            />
+            <button
+              id="detalleMas"
+              type="button"
+              title="Aumentar cantidad"
+              aria-label="Aumentar cantidad"
+              class="cursor-pointer rounded-full border border-gray-300 p-1.5 text-[#42806b] transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:text-gray-300 disabled:hover:bg-transparent"
+              onclick="cambiarCantidad(1)"
+            >
+              <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></svg>
+            </button>
+          </div>
           <button
             id="detalleAgregar"
             class="cursor-pointer rounded-md bg-green-600 px-5 py-2.5 font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:bg-gray-400"

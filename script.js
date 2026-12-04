@@ -409,6 +409,8 @@ function abrirDetalle(i) {
     agregarCarrito(i, document.getElementById("detalleCantidad").value);
     cerrarDetalle();
   };
+  actualizarBotonesCantidad();
+
   const modal = document.getElementById("modalDetalle");
   modal.classList.remove("invisible");
   // forzar un frame para que la transición de entrada se anime
@@ -416,6 +418,24 @@ function abrirDetalle(i) {
     document.getElementById("detalleFondo").classList.remove("opacity-0");
     document.getElementById("detallePanel").classList.remove("translate-x-full");
   });
+}
+
+function cambiarCantidad(delta) {
+  const input = document.getElementById("detalleCantidad");
+  const max = parseInt(input.max, 10) || 1;
+  const actual = parseInt(input.value, 10) || 1;
+
+  input.value = Math.min(max, Math.max(1, actual + delta));
+  actualizarBotonesCantidad();
+}
+
+function actualizarBotonesCantidad() {
+  const input = document.getElementById("detalleCantidad");
+  const max = parseInt(input.max, 10) || 0;
+  const valor = parseInt(input.value, 10) || 1;
+
+  document.getElementById("detalleMenos").disabled = max === 0 || valor <= 1;
+  document.getElementById("detalleMas").disabled = max === 0 || valor >= max;
 }
 
 function cerrarDetalle() {
